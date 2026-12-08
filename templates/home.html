@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <aside class="sidebar glass-panel">
+            <div class="brand-block">
+                <div class="brand-icon">SA</div>
+                <div>
+                    <p class="eyebrow">Smart Attendance</p>
+                    <h1>Admin Suite</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zm10 8h8V3h-8zm-10 0h8v-6H3z"></path></svg>
+                    </span>
+                    Dashboard
+                </a>
+                <a href="#upload" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5zm7-18L5.33 9h3.84v4h5.66V9h3.84z"></path></svg>
+                    </span>
+                    Upload Excel
+                </a>
+                <a href="#students" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.96 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"></path></svg>
+                    </span>
+                    Students
+                </a>
+                <a href="#reports" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zm4 12h2V8H7zm4 0h2V5h-2zm4 0h2v-4h-2z"></path></svg>
+                    </span>
+                    Attendance Reports
+                </a>
+                <a href="#alerts" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22m6-6V11a6 6 0 1 0-12 0v5L4 18v1h16v-1z"></path></svg>
+                    </span>
+                    Alerts
+                </a>
+                <a href="#settings" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.14 12.94.04-.94-.04-.94 2.03-1.58-1.92-3.32-2.39.96a7.8 7.8 0 0 0-1.63-.94L14.96 2h-3.92l-.27 2.18c-.58.23-1.13.54-1.63.94l-2.39-.96-1.92 3.32 2.03 1.58-.04.94.04.94-2.03 1.58 1.92 3.32 2.39-.96c.5.4 1.05.71 1.63.94l.27 2.18h3.92l.27-2.18c.58-.23 1.13-.54 1.63-.94l2.39.96 1.92-3.32zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5"></path></svg>
+                    </span>
+                    Settings
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-item danger">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 15.59 8.41 18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"></path></svg>
+                    </span>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="topbar glass-panel">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79L20 21.5 21.5 20zm-6 0A4.5 4.5 0 1 1 10 5a4.5 4.5 0 0 1-.5 9"></path></svg>
+                    <input type="text" placeholder="Search students, reports, uploads">
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" type="button" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22m6-6V11a6 6 0 1 0-12 0v5L4 18v1h16v-1z"></path></svg>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile-chip">
+                        <div class="profile-avatar">{{ admin_name[:1] | upper }}</div>
+                        <div>
+                            <strong>{{ admin_name }}</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="hero-card glass-panel" id="overview">
+                <div>
+                    <p class="eyebrow">Attendance intelligence</p>
+                    <h2>Welcome Admin</h2>
+                    <p class="hero-copy">
+                        Monitor attendance trends, upload the latest Excel sheet, and flag students who need attention before the next review cycle.
+                    </p>
+                </div>
+                <div class="hero-badge">
+                    <span>Updated</span>
+                    <strong>{{ now.strftime('%d %b %Y') }}</strong>
+                </div>
+            </section>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+
+            <section class="stats-grid">
+                <article class="stat-card glass-panel fade-in">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.96 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"></path></svg>
+                    </div>
+                    <div>
+                        <span>Total Students</span>
+                        <strong>{{ summary.total_students }}</strong>
+                        <small>Registered in active records</small>
+                    </div>
+                </article>
+
+                <article class="stat-card glass-panel fade-in delay-1">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 16.2-3.5-3.5L4 14.2l5 5L20 8.2 18.6 6.8z"></path></svg>
+                    </div>
+                    <div>
+                        <span>Present Today</span>
+                        <strong>{{ summary.present_today }}</strong>
+                        <small>Based on latest uploaded sheet</small>
+                    </div>
+                </article>
+
+                <article class="stat-card glass-panel fade-in delay-2">
+                    <div class="stat-icon red">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2zm12-3h-2v2h2zm0-8h-2v6h2z"></path></svg>
+                    </div>
+                    <div>
+                        <span>Low Attendance Students</span>
+                        <strong>{{ summary.low_attendance_students }}</strong>
+                        <small>Below the 75% warning limit</small>
+                    </div>
+                </article>
+
+                <article class="stat-card glass-panel fade-in delay-3">
+                    <div class="stat-icon gold">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14l4-4h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"></path></svg>
+                    </div>
+                    <div>
+                        <span>Average Attendance %</span>
+                        <strong>{{ summary.average_attendance }}%</strong>
+                        <small>Overall class performance</small>
+                    </div>
+                </article>
+            </section>
+
+            <section class="dashboard-grid" id="dashboard-grid">
+                <div class="panel-column main-column">
+                    <section class="glass-panel panel-card" id="upload">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Upload workbook</p>
+                                <h3>Upload Excel File</h3>
+                            </div>
+                            <a href="{{ url_for('download_template') }}" class="pill link-pill">Download Template</a>
+                        </div>
+
+                        <p class="muted-copy upload-note">
+                            Accepted format: <strong>Roll No</strong>, <strong>Student Name</strong>, <strong>E-mail ID</strong>,
+                            dynamic date columns, <strong>Total Classes</strong>, <strong>Attended Classes</strong>,
+                            and <strong>Attendance Percentage</strong>.
+                        </p>
+
+                        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                            <label for="attendance_file" class="dropzone" id="dropzone">
+                                <input type="file" id="attendance_file" name="attendance_file" accept=".xlsx" required>
+                                <span class="dropzone-icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5zm7-18L5.33 9h3.84v4h5.66V9h3.84z"></path></svg>
+                                </span>
+                                <strong>Drag and drop your attendance sheet</strong>
+                                <small id="file-name">or click to browse your computer</small>
+                            </label>
+                            <button type="submit" class="primary-button">Upload and Calculate Attendance</button>
+                        </form>
+                    </section>
+
+                    <section class="glass-panel panel-card" id="students">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Student categories</p>
+                                <h3>Attendance Risk Overview</h3>
+                            </div>
+                            <div class="student-panel-actions">
+                                <div class="legend-row">
+                                    <span class="legend safe">Safe</span>
+                                    <span class="legend warning">Warning</span>
+                                    <span class="legend alert">Alert</span>
+                                </div>
+                                <button type="button" class="toggle-button" id="show-analytics">Show Analytics</button>
+                            </div>
+                        </div>
+
+                        <div class="student-table-wrapper attendance-table-wrapper">
+                            <table class="student-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Email</th>
+                                        <th>Attended</th>
+                                        <th>Total Classes</th>
+                                        <th>Attendance %</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                        <tr>
+                                            <td>{{ student.name }}</td>
+                                            <td>{{ student.email or 'Not provided' }}</td>
+                                            <td>{{ student.attended }}</td>
+                                            <td>{{ student.total_classes }}</td>
+                                            <td>{{ student.attendance_percentage }}%</td>
+                                            <td>
+                                                <span class="status-pill {{ student.status | lower }}">{{ student.status }}</span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="panel-column side-column is-hidden" id="analytics-side-panel" aria-hidden="true">
+                    <section class="glass-panel panel-card" id="reports" data-analytics-card>
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Analytics</p>
+                                <h3>Attendance Charts</h3>
+                            </div>
+                            <button
+                                type="button"
+                                class="panel-cancel-button"
+                                data-dismiss-panel="reports"
+                                aria-label="Close analytics panel"
+                                title="Close analytics panel"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.41L10.59 13.41 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29 10.59 10.59 16.89 4.29z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="chart-card donut-card">
+                            <div class="donut-chart" style="--attendance: {{ reports.summary.average_attendance }};">
+                                <div class="donut-inner">
+                                    <strong>{{ reports.summary.average_attendance }}%</strong>
+                                    <span>Average</span>
+                                </div>
+                            </div>
+
+                            <div class="chart-legend">
+                                <div>
+                                    <span class="legend-dot safe"></span>
+                                    Safe Students
+                                    <strong>{{ reports.summary.safe_count }}</strong>
+                                </div>
+                                <div>
+                                    <span class="legend-dot warning"></span>
+                                    Warning Students
+                                    <strong>{{ reports.summary.warning_count }}</strong>
+                                </div>
+                                <div>
+                                    <span class="legend-dot alert"></span>
+                                    Alert Students
+                                    <strong>{{ reports.summary.alert_count }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mini-chart">
+                            <div class="bar-row">
+                                <span>Safe</span>
+                                <div class="bar-track"><div class="bar-fill safe" style="width: {{ (reports.summary.safe_count / reports.summary.total_students * 100) if reports.summary.total_students else 0 }}%;"></div></div>
+                                <strong>{{ reports.summary.safe_count }}</strong>
+                            </div>
+                            <div class="bar-row">
+                                <span>Warning</span>
+                                <div class="bar-track"><div class="bar-fill warning" style="width: {{ (reports.summary.warning_count / reports.summary.total_students * 100) if reports.summary.total_students else 0 }}%;"></div></div>
+                                <strong>{{ reports.summary.warning_count }}</strong>
+                            </div>
+                            <div class="bar-row">
+                                <span>Alert</span>
+                                <div class="bar-track"><div class="bar-fill alert" style="width: {{ (reports.summary.alert_count / reports.summary.total_students * 100) if reports.summary.total_students else 0 }}%;"></div></div>
+                                <strong>{{ reports.summary.alert_count }}</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="glass-panel panel-card" id="alerts" data-analytics-card>
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Alert center</p>
+                                <h3>Low Attendance Outreach</h3>
+                            </div>
+                            <button
+                                type="button"
+                                class="panel-cancel-button"
+                                data-dismiss-panel="alerts"
+                                aria-label="Close low attendance outreach panel"
+                                title="Close low attendance outreach panel"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.41L10.59 13.41 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29 10.59 10.59 16.89 4.29z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="muted-copy">
+                            Send attendance warning emails to students whose attendance falls below 75%.
+                        </p>
+                        <form action="{{ url_for('send_alerts') }}" method="POST">
+                            <button type="submit" class="secondary-button">Send Email Alert</button>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById("attendance_file");
+        const fileName = document.getElementById("file-name");
+        const dropzone = document.getElementById("dropzone");
+
+        if (fileInput && fileName && dropzone) {
+            fileInput.addEventListener("change", () => {
+                fileName.textContent = fileInput.files.length
+                    ? fileInput.files[0].name
+                    : "or click to browse your computer";
+            });
+
+            ["dragenter", "dragover"].forEach((eventName) => {
+                dropzone.addEventListener(eventName, (event) => {
+                    event.preventDefault();
+                    dropzone.classList.add("drag-active");
+                });
+            });
+
+            ["dragleave", "drop"].forEach((eventName) => {
+                dropzone.addEventListener(eventName, (event) => {
+                    event.preventDefault();
+                    dropzone.classList.remove("drag-active");
+                });
+            });
+        }
+
+        const analyticsPanel = document.getElementById("analytics-side-panel");
+        const dashboardGrid = document.getElementById("dashboard-grid");
+        const showAnalyticsButton = document.getElementById("show-analytics");
+
+        const setAnalyticsPanelVisible = (isVisible) => {
+            if (!analyticsPanel || !dashboardGrid || !showAnalyticsButton) {
+                return;
+            }
+
+            analyticsPanel.classList.toggle("is-hidden", !isVisible);
+            analyticsPanel.setAttribute("aria-hidden", String(!isVisible));
+            dashboardGrid.classList.toggle("analytics-open", isVisible);
+            showAnalyticsButton.hidden = isVisible;
+        };
+
+        if (showAnalyticsButton) {
+            showAnalyticsButton.addEventListener("click", () => {
+                document.querySelectorAll("[data-analytics-card]").forEach((card) => {
+                    card.classList.remove("is-dismissed");
+                });
+                setAnalyticsPanelVisible(true);
+            });
+        }
+
+        document.querySelectorAll('a[href="#reports"], a[href="#alerts"]').forEach((link) => {
+            link.addEventListener("click", () => {
+                const targetPanel = document.querySelector(link.getAttribute("href"));
+
+                if (targetPanel) {
+                    targetPanel.classList.remove("is-dismissed");
+                    setAnalyticsPanelVisible(true);
+                }
+            });
+        });
+
+        document.querySelectorAll("[data-dismiss-panel]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const panel = document.getElementById(button.dataset.dismissPanel);
+
+                if (panel) {
+                    panel.classList.add("is-dismissed");
+                }
+
+                const visibleCards = document.querySelectorAll("[data-analytics-card]:not(.is-dismissed)");
+                if (visibleCards.length === 0) {
+                    setAnalyticsPanelVisible(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

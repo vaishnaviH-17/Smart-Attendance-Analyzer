@@ -1,0 +1,11 @@
+Dear {{ student_name }},
+
+This is an attendance warning from the Attendance Management System.
+
+Your current attendance percentage is {{ attendance_percentage }}%.
+The required minimum attendance is {{ warning_limit }}%.
+
+Please attend upcoming classes regularly and contact your class teacher or admin if you need help.
+
+Regards,
+Attendance Admin

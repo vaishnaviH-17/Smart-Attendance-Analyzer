@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Warning</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6;">
+    <h2 style="color: #b91c1c;">Attendance Warning</h2>
+    <p>Dear {{ student_name }},</p>
+    <p>This is an attendance warning from the Attendance Management System.</p>
+    <p>
+        Your current attendance percentage is
+        <strong>{{ attendance_percentage }}%</strong>.
+        The required minimum attendance is
+        <strong>{{ warning_limit }}%</strong>.
+    </p>
+    <p>
+        Please attend upcoming classes regularly and contact your class teacher or admin
+        if you need help.
+    </p>
+    <p>Regards,<br>Attendance Admin</p>
+</body>
+</html>
